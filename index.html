@@ -789,10 +789,10 @@
             Performance Review Policy
             <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <button class="open-ats" type="button" data-goto="performance/planners">
+          <a class="open-ats" style="text-decoration:none" href="https://script.google.com/a/macros/vidhyavidhai.org/s/AKfycbzgYuDF1QiCsIjamKCPayjOTHG84RDXsuxnzAQmBmHeGKYyoPse6BoLUhPk_3ighIZuKw/exec">
             Planners
             <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+          </a>
         </div>
       </div>
     </article>
@@ -1524,11 +1524,11 @@
     </div>
   </header>
   <div class="pm-files-bar">
-    <p><strong>Planners</strong> — a report for each person, in team folders, worked out from their weekly planner.</p>
-    <button class="open-ats" type="button" data-goto="performance/planners">
+    <p><strong>Planners</strong> — a report for each person, in team folders, worked out from their weekly planner. Sign in with your Vidhya Vidhai Google account.</p>
+    <a class="open-ats" style="text-decoration:none" href="https://script.google.com/a/macros/vidhyavidhai.org/s/AKfycbzgYuDF1QiCsIjamKCPayjOTHG84RDXsuxnzAQmBmHeGKYyoPse6BoLUhPk_3ighIZuKw/exec">
       Planners
       <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
+    </a>
   </div>
   <div class="pm-files-bar" id="pm-files-bar">
     <p><strong>Employee folders</strong> — one file per person for goals, check-ins and reviews. Password-protected, for Nisha and Karunya only.</p>
@@ -1718,42 +1718,6 @@
     <p>Source: VVF_Performance_Review_Policy document</p>
     <p>A living document — changes are made from time to time</p>
   </footer>
-</div>
-
-<!-- ============ Performance — planners ============ -->
-<div class="page wide" id="view-planners" hidden>
-  <header class="ats-head">
-    <div class="brand">
-      <button class="back" type="button" data-goto="performance">
-        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 6H1M5.5 1.5 1 6l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Performance
-      </button>
-      <h1>Planners</h1>
-    </div>
-    <div class="source-note"><p>Reports are worked out from the weekly planners. Any Vidhya Vidhai employee can open them by signing in with their Vidhya Vidhai Google account.</p></div>
-  </header>
-  <section class="group">
-    <div class="group-head"><h2>Teams</h2><span id="pl-team-count"></span></div>
-    <div class="ld-folders" id="pl-teams"></div>
-  </section>
-</div>
-
-<div class="page wide" id="view-planner-team" hidden>
-  <header class="ats-head">
-    <div class="brand">
-      <button class="back" type="button" data-goto="performance/planners">
-        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 6H1M5.5 1.5 1 6l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Planners
-      </button>
-      <h1 id="pl-team-name">&nbsp;</h1>
-    </div>
-    <div class="source-note"><p>Reports are worked out from the weekly planners. Any Vidhya Vidhai employee can open them by signing in with their Vidhya Vidhai Google account.</p></div>
-  </header>
-  <section class="group">
-    <div class="group-head"><h2>Planner reports</h2><span id="pl-count"></span></div>
-    <div class="ld-folders" id="pl-people"></div>
-    <p class="ld-prompt" id="pl-soon" style="margin-top:18px" hidden>These reports are being set up and will open from here soon.</p>
-  </section>
 </div>
 
 <!-- ============ Performance — employee folders ============ -->
@@ -2890,10 +2854,9 @@
     renderBoard();
   });
 
-  var VIEWS = ["dash", "ats", "policies", "rewards", "learning", "performance", "newhires", "pm-people", "pm-person", "planners", "planner-team"];
+  var VIEWS = ["dash", "ats", "policies", "rewards", "learning", "performance", "newhires", "pm-people", "pm-person"];
   var ldPersonHandler = null; // set once the learning-register script below runs
   var ldRoster = null;        // likewise: returns the L&D list of people
-  var plannerHandler = null;  // set once the planners script below runs
   var pmHandler = null;       // set once the performance-folders script below runs
   function show(view) {
     VIEWS.forEach(function (v) {
@@ -2930,7 +2893,9 @@
       return;
     }
     if (h.indexOf("performance/planners") === 0) {
-      if (plannerHandler) plannerHandler(h.slice("performance/planners".length));
+      /* The planner folders are in the reports app. replace() keeps the Back button working. */
+      var planTeam = h.slice("performance/planners/".length);
+      location.replace("https://script.google.com/a/macros/vidhyavidhai.org/s/AKfycbzgYuDF1QiCsIjamKCPayjOTHG84RDXsuxnzAQmBmHeGKYyoPse6BoLUhPk_3ighIZuKw/exec" + (planTeam ? "?team=" + encodeURIComponent(decodeURIComponent(planTeam)) : ""));
       return;
     }
     if (h.indexOf("performance/") === 0) {
@@ -3280,63 +3245,6 @@
     };
 
     renderFolders();
-  })();
-
-  /* planners: one folder per team, one report per person. The reports open in the Google web app,
-     which checks who is signed in. No planner content is kept on this public page. */
-  (function () {
-    var REPORTS_URL = "https://script.google.com/a/macros/vidhyavidhai.org/s/AKfycbzgYuDF1QiCsIjamKCPayjOTHG84RDXsuxnzAQmBmHeGKYyoPse6BoLUhPk_3ighIZuKw/exec";
-    var PLANNERS = [
-      {"team": "SLATE", "people": ["Goms", "Jo", "Triveni"]},
-      {"team": "DEEP Nagai", "people": ["Ravi", "Sooriya"]},
-      {"team": "DEEP Nellai", "people": ["Rajesh", "Vanmathi"]},
-      {"team": "DEEP Kovai", "people": ["Mahesh", "Sabaritha", "Sathya Moorthy"]},
-      {"team": "DEEP Cuddalore", "people": ["Poomuthu", "Saktheeswaran"]},
-      {"team": "DEEP Kallakurichi", "people": ["Arul", "Pushpathy"]},
-      {"team": "DEEP Kanchipuram", "people": ["Boopathi", "Majitha"]},
-      {"team": "DEEP Sivagangai", "people": ["Saravana"]},
-      {"team": "DEEP Tenkasi", "people": ["Mathivathani"]},
-      {"team": "SLDP", "people": ["Joel", "Lavanya", "Mathivathani"]},
-      {"team": "PD", "people": ["Gayathri", "Juno", "Meghna", "Sharon", "Sid"]},
-      {"team": "Comms - FR", "people": ["Elakkiyan", "Monisha", "Nisha", "Preethi"]},
-      {"team": "P&C", "people": ["Nisha"]},
-      {"team": "Org Level", "people": ["Karunya", "Vidhya"]}
-    ];
-    function count(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
-    function card(tag, name, sub) {
-      var b = document.createElement(tag);
-      b.className = "ld-folder";
-      b.innerHTML = '<svg aria-hidden="true"><use href="#folder-icon"/></svg>' +
-        '<span class="ld-folder-txt"><span class="ld-folder-name"></span><span class="ld-folder-sub"></span></span>';
-      b.querySelector(".ld-folder-name").textContent = name;
-      b.querySelector(".ld-folder-sub").textContent = sub;
-      return b;
-    }
-    var teams = document.getElementById("pl-teams"), people = document.getElementById("pl-people");
-    PLANNERS.forEach(function (t) {
-      var b = card("button", t.team, count(t.people.length, "report"));
-      b.type = "button";
-      b.addEventListener("click", function () { location.hash = "#performance/planners/" + encodeURIComponent(t.team); });
-      teams.appendChild(b);
-    });
-    document.getElementById("pl-team-count").textContent = count(PLANNERS.length, "team");
-
-    plannerHandler = function (sub) {
-      var name = decodeURIComponent(sub.replace(/^\//, ""));
-      var t = PLANNERS.filter(function (x) { return x.team === name; })[0];
-      if (!t) { show("planners"); return; }
-      document.getElementById("pl-team-name").textContent = t.team;
-      document.getElementById("pl-count").textContent = count(t.people.length, "report");
-      document.getElementById("pl-soon").hidden = !!REPORTS_URL;
-      people.textContent = "";
-      t.people.concat(t.people.length > 1 ? ["*"] : []).forEach(function (p) {
-        var a = card(REPORTS_URL ? "a" : "div", p === "*" ? "Whole team" : p, p === "*" ? "Team report" : "Planner report");
-        if (REPORTS_URL) a.href = REPORTS_URL + "?team=" + encodeURIComponent(t.team) + "&person=" + encodeURIComponent(p);
-        a.style.cssText = "text-decoration:none;color:var(--ink)" + (REPORTS_URL ? "" : ";cursor:default");
-        people.appendChild(a);
-      });
-      show("planner-team");
-    };
   })();
 
   /* performance: each employee's own file — opens only after the policy is unlocked */
